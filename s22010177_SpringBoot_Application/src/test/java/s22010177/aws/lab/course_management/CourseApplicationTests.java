@@ -35,7 +35,7 @@ class CourseApplicationTests {
         Course created = app.addCourse(course);
         assertEquals("EEI6369", created.getCourseCode());
         assertEquals("Cloud Computing", created.getCourseName());
-        assertEquals("Dr. Perera", created.getLecturerName());
+        assertEquals("Mr. Salik", created.getLecturerName());
         assertEquals(12, created.getDurationWeeks());
         assertEquals(45, created.getEnrolledStudents());
 
