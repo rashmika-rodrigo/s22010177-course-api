@@ -45,11 +45,7 @@ public class CourseApplication {
     @ResponseStatus(HttpStatus.CREATED)
     public Course addCourse(@RequestBody CourseDTO dto) {
         Course course = new Course();
-        course.setCourseCode(dto.getCourseCode());
-        course.setCourseName(dto.getCourseName());
-        course.setLecturerName(dto.getLecturerName());
-        course.setDurationWeeks(dto.getDurationWeeks());
-        course.setEnrolledStudents(dto.getEnrolledStudents());
+        copyDtoToEntity(dto, course);
         return repository.save(course);
     }
 
@@ -62,12 +58,7 @@ public class CourseApplication {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, COURSE_NOT_FOUND));
 
-        course.setCourseCode(details.getCourseCode());
-        course.setCourseName(details.getCourseName());
-        course.setLecturerName(details.getLecturerName());
-        course.setDurationWeeks(details.getDurationWeeks());
-        course.setEnrolledStudents(details.getEnrolledStudents());
-
+        copyDtoToEntity(details, course);
         return repository.save(course);
     }
 
@@ -82,9 +73,18 @@ public class CourseApplication {
 
         repository.deleteById(id);
     }
+
+    private void copyDtoToEntity(CourseDTO dto, Course course) {
+        course.setCourseCode(dto.getCourseCode());
+        course.setCourseName(dto.getCourseName());
+        course.setLecturerName(dto.getLecturerName());
+        course.setDurationWeeks(dto.getDurationWeeks());
+        course.setEnrolledStudents(dto.getEnrolledStudents());
+    }
 }
 
-// Data Transfer Object
+// Base Data Transfer Object
+@MappedSuperclass
 class CourseDTO {
     private String courseCode;
     private String courseName;
@@ -136,61 +136,16 @@ class CourseDTO {
 // Course Entity
 @Entity
 @Table(name = "courses")
-class Course {
+class Course extends CourseDTO {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String courseCode;
-    private String courseName;
-    private String lecturerName;
-    private Integer durationWeeks;
-    private Integer enrolledStudents;
 
     public Course() {}
 
     public Long getId() {
         return id;
-    }
-
-    public String getCourseCode() {
-        return courseCode;
-    }
-
-    public void setCourseCode(String courseCode) {
-        this.courseCode = courseCode;
-    }
-
-    public String getCourseName() {
-        return courseName;
-    }
-
-    public void setCourseName(String courseName) {
-        this.courseName = courseName;
-    }
-
-    public String getLecturerName() {
-        return lecturerName;
-    }
-
-    public void setLecturerName(String lecturerName) {
-        this.lecturerName = lecturerName;
-    }
-
-    public Integer getDurationWeeks() {
-        return durationWeeks;
-    }
-
-    public void setDurationWeeks(Integer durationWeeks) {
-        this.durationWeeks = durationWeeks;
-    }
-
-    public Integer getEnrolledStudents() {
-        return enrolledStudents;
-    }
-
-    public void setEnrolledStudents(Integer enrolledStudents) {
-        this.enrolledStudents = enrolledStudents;
     }
 }
 
