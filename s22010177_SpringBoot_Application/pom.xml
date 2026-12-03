@@ -14,7 +14,7 @@
     <groupId>s22010177.aws.lab</groupId>
     <artifactId>course-management</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>course-management</name>
+    <name>s22010177-course-api</name>
     <description>AWS DevSecOps Course Enrollment API</description>
 
     <properties>

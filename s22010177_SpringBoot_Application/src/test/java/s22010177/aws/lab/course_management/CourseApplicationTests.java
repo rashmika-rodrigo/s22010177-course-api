@@ -17,22 +17,30 @@ class CourseApplicationTests {
         CourseRepository mockRepo = mock(CourseRepository.class);
         CourseApplication app = new CourseApplication(mockRepo);
 
-        Course course = new Course();
-        course.setCourseCode("EEI6369");
-        course.setCourseName("Cloud Computing");
-        course.setLecturerName("Mr. Salik");
-        course.setDurationWeeks(12);
-        course.setEnrolledStudents(100);
+        CourseDTO dto = new CourseDTO();
+        dto.setCourseCode("EEI6369");
+        dto.setCourseName("Cloud Computing");
+        dto.setLecturerName("Mr. Salik");
+        dto.setDurationWeeks(12);
+        dto.setEnrolledStudents(100);
 
-        when(mockRepo.save(any(Course.class))).thenReturn(course);
-        when(mockRepo.findAll()).thenReturn(List.of(course));
-        when(mockRepo.findById(1L)).thenReturn(Optional.of(course));
+        Course savedCourse = new Course();
+        savedCourse.setCourseCode(dto.getCourseCode());
+        savedCourse.setCourseName(dto.getCourseName());
+        savedCourse.setLecturerName(dto.getLecturerName());
+        savedCourse.setDurationWeeks(dto.getDurationWeeks());
+        savedCourse.setEnrolledStudents(dto.getEnrolledStudents());
+
+        when(mockRepo.save(any(Course.class))).thenReturn(savedCourse);
+        when(mockRepo.findAll()).thenReturn(List.of(savedCourse));
+        when(mockRepo.findById(1L)).thenReturn(Optional.of(savedCourse));
         when(mockRepo.findById(99L)).thenReturn(Optional.empty());
         when(mockRepo.existsById(1L)).thenReturn(true);
         when(mockRepo.existsById(99L)).thenReturn(false);
 
         // Testing Create & Read
-        Course created = app.addCourse(course);
+        Course created = app.addCourse(dto);
+        assertNull(created.getId());
         assertEquals("EEI6369", created.getCourseCode());
         assertEquals("Cloud Computing", created.getCourseName());
         assertEquals("Mr. Salik", created.getLecturerName());
@@ -43,13 +51,13 @@ class CourseApplicationTests {
         assertEquals("EEI6369", app.getCourse(1L).getCourseCode());
 
         // Testing Update & Delete
-        Course updated = app.updateCourse(1L, course);
+        Course updated = app.updateCourse(1L, dto);
         assertNotNull(updated);
         assertDoesNotThrow(() -> app.deleteCourse(1L));
 
         // Testing Not Found branches
         assertThrows(ResponseStatusException.class, () -> app.getCourse(99L));
-        assertThrows(ResponseStatusException.class, () -> app.updateCourse(99L, course));
+        assertThrows(ResponseStatusException.class, () -> app.updateCourse(99L, dto));
         assertThrows(ResponseStatusException.class, () -> app.deleteCourse(99L));
     }
 }

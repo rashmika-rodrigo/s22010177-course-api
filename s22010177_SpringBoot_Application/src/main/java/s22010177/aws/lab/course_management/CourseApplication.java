@@ -43,14 +43,20 @@ public class CourseApplication {
     // CREATE: Adding a new course
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Course addCourse(@RequestBody Course course) {
+    public Course addCourse(@RequestBody CourseDTO dto) {
+        Course course = new Course();
+        course.setCourseCode(dto.getCourseCode());
+        course.setCourseName(dto.getCourseName());
+        course.setLecturerName(dto.getLecturerName());
+        course.setDurationWeeks(dto.getDurationWeeks());
+        course.setEnrolledStudents(dto.getEnrolledStudents());
         return repository.save(course);
     }
 
     // UPDATE: Updating course details
     @PutMapping("/{id}")
     public Course updateCourse(@PathVariable Long id,
-                               @RequestBody Course details) {
+                               @RequestBody CourseDTO details) {
 
         Course course = repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
@@ -75,6 +81,55 @@ public class CourseApplication {
         }
 
         repository.deleteById(id);
+    }
+}
+
+// Data Transfer Object
+class CourseDTO {
+    private String courseCode;
+    private String courseName;
+    private String lecturerName;
+    private Integer durationWeeks;
+    private Integer enrolledStudents;
+
+    public String getCourseCode() {
+        return courseCode;
+    }
+
+    public void setCourseCode(String courseCode) {
+        this.courseCode = courseCode;
+    }
+
+    public String getCourseName() {
+        return courseName;
+    }
+
+    public void setCourseName(String courseName) {
+        this.courseName = courseName;
+    }
+
+    public String getLecturerName() {
+        return lecturerName;
+    }
+
+    public void setLecturerName(String lecturerName) {
+        this.lecturerName = lecturerName;
+    }
+
+    public Integer getDurationWeeks() {
+        return durationWeeks;
+    }
+
+    public void setDurationWeeks(Integer durationWeeks) {
+        this.durationWeeks = durationWeeks;
+    }
+
+    public Integer getEnrolledStudents() {
+        return enrolledStudents;
+    }
+
+    public void setEnrolledStudents(Integer enrolledStudents) {
+        this.enrolledStudents = enrolledStudents;
     }
 }
 
