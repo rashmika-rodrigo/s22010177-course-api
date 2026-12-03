@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://apache.org"
+         xmlns:xsi="http://w3.org"
+         xsi:schemaLocation="http://apache.org https://apache.org">
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.2.3</version>
+        <version>3.4.4</version>
         <relativePath/>
     </parent>
 
     <groupId>s22010177.aws.lab</groupId>
-    <artifactId>airline-management</artifactId>
+    <artifactId>course-management</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>airline-management</name>
-    <description>AWS DevSecOps Airline Management API</description>
+    <name>course-management</name>
+    <description>AWS DevSecOps Course Enrollment API</description>
 
     <properties>
         <java.version>17</java.version>

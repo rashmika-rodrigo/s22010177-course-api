@@ -3,7 +3,7 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:5432/airline_db?sslmode=require
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/course_db?sslmode=require
     username: ${DB_USER:postgres}
     password: ${DB_PASS}
     driver-class-name: org.postgresql.Driver
