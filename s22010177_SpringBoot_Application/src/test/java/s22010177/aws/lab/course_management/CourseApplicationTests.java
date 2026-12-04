@@ -2,13 +2,12 @@ package s22010177.aws.lab.course_management;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.web.server.ResponseStatusException;
-
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+
 
 class CourseApplicationTests {
 
@@ -38,7 +37,7 @@ class CourseApplicationTests {
         when(mockRepo.existsById(1L)).thenReturn(true);
         when(mockRepo.existsById(99L)).thenReturn(false);
 
-        // Testing Create & Read
+        // Testing: Create & Read
         Course created = app.addCourse(dto);
         assertNull(created.getId());
         assertEquals("EEI6369", created.getCourseCode());
@@ -50,12 +49,12 @@ class CourseApplicationTests {
         assertEquals(1, app.getCourses().size());
         assertEquals("EEI6369", app.getCourse(1L).getCourseCode());
 
-        // Testing Update & Delete
+        // Testing: Update & Delete
         Course updated = app.updateCourse(1L, dto);
         assertNotNull(updated);
         assertDoesNotThrow(() -> app.deleteCourse(1L));
 
-        // Testing Not Found branches
+        // Testing: Not Found branches
         assertThrows(ResponseStatusException.class, () -> app.getCourse(99L));
         assertThrows(ResponseStatusException.class, () -> app.updateCourse(99L, dto));
         assertThrows(ResponseStatusException.class, () -> app.deleteCourse(99L));

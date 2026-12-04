@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
+
 @SpringBootApplication
 @RestController
 @RequestMapping("/api/courses")
@@ -83,7 +84,7 @@ public class CourseApplication {
     }
 }
 
-// Base Data Transfer Object
+// Data Transfer Object
 @MappedSuperclass
 class CourseDTO {
     private String courseCode;
